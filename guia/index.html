@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mac mini o Mac Studio</title>
+<meta name="claude:search" content="Guía visual en español para escoger entre Mac mini y Mac Studio según el precio en pesos colombianos. Se desliza hacia abajo: tamaño real de cada equipo, la comparación con una cocina, una escalera de ocho precios, qué haría en cada negocio y un día completo de automatizaciones. Fondo blanco, estilo Apple, con fotos. Al tocar un equipo, un precio o un negocio se abre una historia animada con voz opcional.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--mut:#6e6e73;--gris:#f5f5f7;--azul:#0066cc;--raya:#d2d2d7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+section{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+section>*{max-width:1120px;margin-inline:auto}
+h1,h2{line-height:1.06;letter-spacing:-.022em;font-weight:700;margin:0 auto;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(31px,4.6vw,50px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+.sub{font-size:clamp(18px,2.1vw,22px);color:var(--mut);margin-top:16px;line-height:1.4}
+.c{text-align:center}.c .sub{margin-inline:auto}
+small,.nota{font-size:14px;color:var(--mut);line-height:1.45}
+.g{background:var(--gris)}.n{background:#000;color:#f5f5f7}.n .sub,.n .nota{color:#a1a1a6}
+a{color:var(--azul)}
+.sub.c{margin-inline:auto}section>p:not(.c):not(#dice){max-width:1120px;margin-inline:auto}
+.neg .ct{object-fit:contain!important;padding:0 22px}
+/* tamaño real */
+.real{display:flex;justify-content:center;align-items:flex-end;gap:7%;margin-top:clamp(36px,6vw,72px)}
+.real figure{margin:0;text-align:center}.real .m{width:29%}.real .s{width:45%}
+.real img{width:100%}figcaption{margin-top:18px;font-size:15px;color:var(--mut)}figcaption b{display:block;color:var(--ink);font-size:20px}
+.ver{margin-top:44px;background:var(--gris);border-radius:28px;padding:clamp(22px,3.4vw,38px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 44px}
+.ver b.t{font-size:clamp(23px,2.8vw,31px);line-height:1.15;letter-spacing:-.015em}.ver p:last-child{margin:0}
+/* interruptor */
+.sw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px auto 26px}
+button{font:inherit;font-size:16px;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid var(--raya);background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:3px}
+.red{display:grid;gap:12px}
+.hilo{display:grid;grid-template-columns:minmax(0,250px) minmax(40px,1fr) minmax(0,210px);align-items:center;gap:16px;background:#fff;border-radius:20px;padding:16px 22px}
+.via{height:4px;border-radius:9px;background:#e3e3e8;position:relative;overflow:hidden}
+.via i{position:absolute;inset:0 auto 0 0;width:26%;border-radius:9px;background:#0a84ff;animation:va 1.7s linear infinite}
+@keyframes va{from{transform:translateX(-110%)}to{transform:translateX(410%)}}
+.est{font-weight:600;text-align:right;color:#0a7a34}
+.off .via i{display:none}.off .est{color:#c9271c}.off .hilo{background:#fbeeed}
+#dice{text-align:center;margin:22px auto 0;font-size:19px;font-weight:600;min-height:3em}
+/* cocina */
+.coc{display:grid;gap:0;margin-top:40px}
+.coc div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,1fr);gap:8px 34px;padding:24px 0;border-top:1px solid var(--raya)}
+.coc b{font-size:23px;letter-spacing:-.01em;line-height:1.2}.coc p{margin:0}.coc .hoy{color:var(--mut)}
+/* escalera */
+.esc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;margin-top:20px}
+.fijo{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center}
+.caja{height:210px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--raya);margin-bottom:22px}
+.caja img{transition:width .5s;width:58%}
+#pv{font-size:clamp(34px,4.6vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1}
+#pn{font-size:19px;font-weight:600;margin:10px 0 16px}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:15px;margin:9px 0}
+.bar span:last-child{text-align:right;font-weight:600}
+.bar u{height:10px;border-radius:9px;background:#e3e3e8;overflow:hidden;text-decoration:none}.bar u i{display:block;height:100%;background:#0a84ff;border-radius:9px;transition:width .5s}
+.paso{min-height:82vh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--raya);padding:30px 0}
+.paso .pr{font-size:31px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.paso .eq{font-weight:600;margin:4px 0 14px}.paso h4{margin:14px 0 4px;font-size:16px}.paso p{margin:0}
+.eti{display:inline-block;font-size:14px;font-weight:600;border-radius:99px;padding:3px 12px;margin-bottom:12px;background:#e3e3e8;width:max-content;max-width:100%}
+.eti.r{background:#d8f3e0;color:#0a5c28}.eti.y{background:#0066cc;color:#fff}
+/* negocios */
+.neg{display:grid;gap:26px;margin-top:44px}
+.neg article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:#fff;border-radius:28px;overflow:hidden}
+.neg article>img{width:100%;height:100%;min-height:290px;object-fit:cover}
+.neg .tx{padding:clamp(22px,3vw,36px)}.neg dl{margin:14px 0 0}.neg dt{font-weight:600;margin-top:13px}.neg dd{margin:2px 0 0;color:#424245}
+/* dia */
+.dia{margin-top:44px;border-left:2px solid #3a3a3c;padding-left:26px}
+.dia div{position:relative;display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:4px 24px;padding:15px 0}
+.dia div::before{content:"";position:absolute;left:-33px;top:23px;width:12px;height:12px;border-radius:50%;background:#30d158}
+.dia .nu::before{background:#0a84ff}
+.dia b{font-size:20px;font-variant-numeric:tabular-nums}.dia p{margin:0}
+.ley{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px}.ley span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#30d158;margin-right:9px}.ley .nu::before{background:#0a84ff}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:38px}
+.foto{border-radius:28px;width:100%;margin-top:44px}
+ol{margin:36px auto 0;padding:0;list-style:none;counter-reset:p}
+ol li{counter-increment:p;display:grid;grid-template-columns:56px minmax(0,1fr);padding:22px 0;border-top:1px solid var(--raya)}
+ol li::before{content:counter(p);font-size:36px;font-weight:700;line-height:1;color:#0a84ff}
+ol p{margin:0}
+@media(max-width:760px){
+.real{gap:6%}.real .m{width:34%}.real .s{width:53%}
+.ver,.dos,.neg article{grid-template-columns:minmax(0,1fr)}
+.neg article>img{min-height:0;height:210px}
+.hilo{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}.via{grid-column:1/-1;grid-row:2}
+.coc div{grid-template-columns:minmax(0,1fr)}
+.esc{grid-template-columns:minmax(0,1fr);gap:0}
+.fijo{height:auto;background:#fff;padding:10px 0 12px;z-index:2;border-bottom:1px solid var(--raya);display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;align-items:center}
+.caja{height:64px;border:0;margin:0}#pv{font-size:27px}#pn{font-size:14px;margin:3px 0 0}
+#bars{grid-column:1/-1}.bar{margin:4px 0;font-size:13px;grid-template-columns:70px minmax(0,1fr) 78px}.bar u{height:7px}
+.paso{min-height:0;padding:34px 0}
+.dia div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.via i{width:100%}}
+</style><link rel="stylesheet" href="anim.css"></head><body>
+
+<section class="c">
+<h1>¿Mac mini o Mac Studio?</h1>
+<p class="sub">Toca una de las dos y te cuento, con animaciones, qué hace en tus negocios.</p>
+<div class="real">
+<figure class="m"><button class="maq" data-h="mini" aria-label="Ver la Mac mini en acción"><img src="img/mini.jpg" alt="Mac mini vista de frente"><span class="punto"></span></button><figcaption><b>Mac mini</b><button class="ver-a" data-h="mini">Verla trabajar</button>12,7 cm de ancho<br>desde $4.159.000</figcaption></figure>
+<figure class="s"><button class="maq" data-h="studio" aria-label="Ver la Mac Studio en acción"><img src="img/studio.jpg" alt="Mac Studio vista de frente"><span class="punto"></span></button><figcaption><b>Mac Studio</b><button class="ver-a" data-h="studio">Verla trabajar</button>19,7 cm de ancho<br>desde $11.499.000</figcaption></figure>
+</div>
+<div class="ver" style="text-align:left">
+<b class="t">Para ti: una Mac mini M6 de 24 GB que nunca se apague, y tu MacBook para editar.</b>
+<p>Cuesta cerca de 6 millones. La Mac Studio solo se paga si el video se vuelve tu cuello de botella todos los días.</p>
+</div>
+</section>
+
+<section class="g">
+<h2 class="c">Primero: ¿para qué te sirve?</h2>
+<p class="sub c">Hoy tu MacBook es también la oficina. Si la cierras, tus asistentes se duermen. Pruébalo:</p>
+<div class="sw" role="group" aria-label="Escoge una situación">
+<button id="b1" aria-pressed="true">MacBook abierta</button><button id="b2" aria-pressed="false">MacBook cerrada</button><button id="b3" aria-pressed="false">Cerrada, pero con Mac mini</button></div>
+<div class="red" id="red"></div>
+<p id="dice" aria-live="polite"></p>
+<p class="nota c" style="margin:0 auto">Ya te pasó: el 10 de diciembre tu Mac estuvo sin conexión de 6:38 a 9:39 p. m. y un mensaje de recepción se quedó sin respuesta.</p>
+</section>
+
+<section>
+<h2>Piensa en la cocina de RETO</h2>
+<p class="sub">Una computadora es una cocina. Pagar más es tener una cocina más grande.</p>
+<div class="coc">
+<div><span><b>El chip son los cocineros</b><button class="ver-a" data-h="chip">Verlo animado</button></span><p>Más cocineros sacan más platos al mismo tiempo. En la ficha los llaman «núcleos».</p><p class="hoy">Tu MacBook tiene 10. La mini M6 trae 12 y la Studio, 18.</p></div>
+<div><span><b>La memoria es el mesón</b><button class="ver-a" data-h="memoria">Verlo animado</button></span><p>Donde cabe lo que estás usando ahora. Si se llena, toca guardar y volver a sacar, y todo va lento. Después de comprar no se puede ampliar.</p><p class="hoy">Tu MacBook tiene 24 GB. Catorce chats de Claude abiertos ocupaban 3,5 GB.</p></div>
+<div><span><b>El disco es la despensa</b><button class="ver-a" data-h="disco">Verlo animado</button></span><p>Donde guardas todo, lo uses o no. Se amplía barato con un disco externo.</p><p class="hoy">La tuya está al 99 %: quedan 13 GB libres de 926. Eso sí te está frenando hoy.</p></div>
+<div><span><b>El motor de video es el horno</b><button class="ver-a" data-h="motor">Verlo animado</button></span><p>Una pieza que solo sirve para exportar video.</p><p class="hoy">La mini trae uno. La Studio M5 Max trae dos.</p></div>
+</div>
+</section>
+
+<section style="padding-bottom:0">
+<h2 class="c">Qué hace cada una según el precio</h2>
+<p class="sub c">De la más barata a la más cara. La foto y las barras cambian contigo.</p>
+<div class="esc"><div class="fijo"><div class="caja"><img id="pf" src="img/mini.jpg" alt=""></div><div><div id="pv"></div><div id="pn"></div></div><div id="bars"></div></div><div id="pasos"></div></div>
+</section>
+
+<section class="g">
+<h2 class="c">Tus negocios, uno por uno</h2>
+<p class="sub c">Qué corre hoy, qué ganas con la mini y cuándo haría falta la Studio.</p>
+<div class="neg" id="neg"></div>
+</section>
+
+<section class="n">
+<h2>Un día completo sin que toques nada</h2>
+<p class="sub">Todo esto pasaría dentro de la Mac mini, con tu MacBook en el morral.</p>
+<button class="ver-a cl" data-h="dia">Ver el día animado</button>
+<div class="ley nota"><span>Ya lo tienes, hoy depende de tu MacBook</span><span class="nu">Lo podemos crear</span></div>
+<div class="dia" id="dia"></div>
+</section>
+
+<section>
+<h2>Lo que ninguna de las dos hace</h2>
+<button class="ver-a" data-h="limites">Verlo animado</button>
+<div class="dos">
+<div><h3>No vuelve más rápido a Claude</h3><p>Claude piensa en internet, no en tu mesa. Tu límite semanal sigue siendo el mismo con cualquiera de las dos.</p></div>
+<div><h3>No funciona sin luz ni internet</h3><p>Si se va la luz en la oficina, se apaga. Una batería de respaldo (UPS) la protege en los cortes cortos.</p></div>
+<div><h3>No trae pantalla ni teclado</h3><p>Es solo la caja. Para usarla como servidor los necesitas el primer día; después la manejas desde tu MacBook.</p></div>
+<div><h3>No se pasa sola</h3><p>Hay que mudar cada asistente e iniciar sesión en tus cuentas. La mudanza la hago yo; las contraseñas las pones tú.</p></div>
+</div>
+<img class="foto" src="img/uso.jpg" alt="Persona trabajando en un escritorio con una Mac mini junto a la pantalla" loading="lazy">
+</section>
+
+<section class="g">
+<h2>Cómo lo haría yo</h2>
+<button class="ver-a" data-h="plan">Ver el plan animado</button>
+<ol>
+<li><div><h3>Esta semana: vacía la despensa</h3><p>Pasa Descargas (234 GB) y lo viejo de Documentos (336 GB) a un disco externo. Tu MacBook va a respirar y no cuesta comprar otra.</p></div></li>
+<li><div><h3>Compra la Mac mini M6 de 24 GB y 512 GB</h3><p>Cerca de 6 millones. Aguanta los asistentes y tareas de todos tus negocios. Si el presupuesto aprieta, la de $4.159.000 también sirve de servidor, con menos espacio para crecer.</p></div></li>
+<li><div><h3>Mudamos los asistentes</h3><p>Primero Bahía 79, luego Marquis y RETO. Cada uno se prueba un día completo antes de apagarlo en tu MacBook.</p></div></li>
+<li><div><h3>Mide el video durante un mes</h3><p>Si pierdes más de una hora diaria esperando exportaciones, ahí compras la Mac Studio de $11.499.000. Si no, te ahorraste 11 millones.</p></div></li>
+</ol>
+</section>
+
+<section>
+<h3>De dónde salen los precios</h3>
+<p class="nota">Consultados el 25 de diciembre de 2026 en resultados de búsqueda; confírmalos en la tienda antes de pagar. <b>Precio de tienda:</b> Mac mini M6 de 16 GB en <a href="https://co.tiendasishop.com/products/mac-mini-m6-mhqk4lz-a">iShop</a> ($4.159.000) y <a href="https://mac-center.com/products/mac-mini-m6-mhqk4lz-a">Mac Center</a> ($4.169.000); Mac mini M5 Pro en iShop ($8.499.000); <a href="https://co.tiendasishop.com/products/mac-studio-mhl64lz-a">Mac Studio M5 Max</a> en iShop ($11.499.000).</p>
+<p class="nota"><b>Precio calculado:</b> no encontré esas versiones en tiendas colombianas. Tomé el <a href="https://daringfireball.net/2026/08/configurations_and_pricing_for_new_mac_minis_and_mac_studios">precio de Apple en dólares</a> y le apliqué la misma relación que iShop usa en el modelo base. El real puede ser más alto: en Mercado Libre, una Studio de 64 GB con 2 TB aparecía en $22.125.000.</p>
+<p class="nota">Características: <a href="https://www.macrumors.com/guide/mac-mini-vs-mac-studio/">MacRumors</a>. Fotos de los equipos: Apple. Fotos de los negocios: tus archivos.</p>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const H=[["Chat del equipo","Bahía 79"],["Agente de la página","Marquis"],["Agente de la página","Talisa"],["Agente de la masterclass","BEprompt"]];
+const D=["Todo responde, pero no puedes cerrar la MacBook ni llevártela sin internet.","Nadie responde hasta que la vuelvas a abrir.","Tú viajas, editas o duermes. La mini sigue atendiendo."];
+const red=k=>{$("red").className="red"+(k==1?" off":"");$("red").innerHTML=H.map(h=>`<div class="hilo"><div><b>${h[0]}</b><br><small>${h[1]}</small></div><div class="via"><i></i></div><div class="est">${["Responde","Dormido","Responde siempre"][k]}</div></div>`).join("");$("dice").textContent=D[k];["b1","b2","b3"].forEach((b,i)=>$(b).setAttribute("aria-pressed",i==k))};
+["b1","b2","b3"].forEach((b,i)=>$(b).addEventListener("click",()=>red(i)));red(0);
+
+// p: precio, r: 1 tienda / 0 calculado, m: memoria, c: cocineros, g: graficos
+const P=[
+{p:"$4.159.000",r:1,s:0,n:"Mac mini M6",e:"16 GB de memoria, 256 GB de disco",m:16,c:12,g:12,h:"Es el recepcionista de noche. Tiene encendidos los asistentes, manda reportes y correos, y hace respaldos.",a:"Los asistentes y tareas programadas de todos tus negocios.",x:"Tiene menos memoria que tu MacBook. Con muchos navegadores abiertos o video 4K se ahoga. El disco pide uno externo desde el primer día."},
+{p:"≈ $6.010.000",r:0,y:1,s:0,n:"Mac mini M6",e:"24 GB de memoria, 512 GB de disco",m:24,c:12,g:12,h:"Lo mismo, con mesón de sobra: asistentes, navegadores con tus sesiones y un video exportándose de madrugada, todo a la vez.",a:"Todos tus negocios como servidor, más la fábrica de clips trabajando de noche.",x:"Editar tú en 4K se sentirá parecido a tu MacBook de hoy, no mejor."},
+{p:"≈ $8.320.000",r:0,s:0,n:"Mac mini M6",e:"32 GB de memoria, 1 TB de disco",m:32,c:12,g:12,h:"El tope de la mini sencilla. Más proyectos abiertos y más espacio adentro.",a:"Servidor y puesto de trabajo para alguien de tu equipo.",x:"Por casi el mismo dinero ya existe la M5 Pro, que tiene más cocineros. Es el escalón menos conveniente."},
+{p:"$8.499.000",r:1,s:0,n:"Mac mini M5 Pro",e:"24 GB de memoria, 512 GB de disco",m:24,c:15,g:16,h:"Un paso real en velocidad: 15 cocineros contra los 10 de tu MacBook. Exporta y colorea más rápido.",a:"Servidor de todos los negocios y edición de reels en el mismo equipo.",x:"Tiene la misma memoria que tu MacBook. Con DaVinci, Chrome y varios chats abiertos vuelves a llenar el mesón."},
+{p:"$11.499.000",r:1,s:1,n:"Mac Studio M5 Max",e:"36 GB de memoria, 512 GB de disco",m:36,c:18,g:32,h:"Aquí empieza el estudio de video: el doble de gráficos que la M5 Pro y dos motores para exportar.",a:"Lotes de reels de Droblez, clips de BE CLIPPING y recaps de Marquis sin parar tu trabajo.",x:"Como simple servidor de asistentes es botar 7 millones. El disco se llena rápido con 4K."},
+{p:"≈ $14.000.000",r:0,s:0,n:"Mac mini M5 Pro",e:"48 GB de memoria, 1 TB de disco",m:48,c:18,g:20,h:"Mucha memoria en una caja pequeña.",a:"Quien necesita tener muchos programas pesados abiertos.",x:"Ojo: cuesta más que la Studio de entrada y tiene menos gráficos y un solo motor de video. Para video, compra la Studio."},
+{p:"≈ $17.480.000",r:0,s:1,n:"Mac Studio M5 Max",e:"64 GB de memoria, 1 TB de disco",m:64,c:18,g:40,h:"Productora completa: editar un comercial mientras otro se exporta, con Blender y DaVinci abiertos.",a:"BeGrow con varios clientes de video al mismo tiempo y un editor contratado.",x:"Si solo tú editas unas horas al día, pasará casi todo el tiempo descansando."},
+{p:"≈ $24.840.000",r:0,s:1,n:"Mac Studio M5 Max",e:"128 GB de memoria, 1 TB de disco",m:128,c:18,g:40,h:"Correr inteligencias artificiales abiertas grandes dentro de la caja, sin pagar por uso.",a:"Un negocio de IA privada para clientes que no quieren subir datos a internet.",x:"Esos modelos no son Claude. Hoy ninguno de tus sistemas los usa."},
+{p:"≈ $25.300.000",r:0,s:1,n:"Mac Studio M5 Ultra",e:"96 GB de memoria, 1 TB de disco",m:96,c:30,g:64,h:"Cine, efectos en 3D y simulaciones. Cuatro motores para exportar video.",a:"Una casa de efectos visuales con entregas diarias.",x:"Para ti, nada la justifica hoy. Con ese dinero compras la mini, la Studio de entrada y te sobran unos 7 millones."}];
+$("pasos").innerHTML=P.map((d,i)=>`<div class="paso" data-i="${i}"><span class="eti ${d.y?"y":d.r?"r":""}">${d.y?"Mi recomendada · precio calculado":d.r?"Precio de tienda":"Precio calculado"}</span><div class="pr">${d.p}</div><div class="eq">${d.n}, ${d.e}</div><h4>Qué hace</h4><p>${d.h}</p><h4>Para cuál negocio</h4><p>${d.a}</p><h4>Dónde se queda corta</h4><p>${d.x}</p><button class="ver-a" data-h="p${i}">Ver este precio en acción</button></div>`).join("");
+let ya=-1;
+const pon=i=>{if(i==ya)return;ya=i;const d=P[i];$("pf").src=d.s?"img/studio.jpg":"img/mini.jpg";$("pf").style.width=d.s?"84%":"54%";$("pv").textContent=d.p;$("pn").textContent=d.n+" · "+d.m+" GB";
+$("bars").innerHTML=[["Memoria",d.m,128,d.m+" GB"],["Cocineros",d.c,30,d.c],["Gráficos",d.g,64,d.g]].map(b=>`<div class="bar"><span>${b[0]}</span><u><i style="width:${b[1]/b[2]*100}%"></i></u><span>${b[3]}</span></div>`).join("")};
+pon(0);
+const pasos=[...document.querySelectorAll(".paso")];
+const mira=()=>{const y=innerHeight*.58;let k=0;pasos.forEach((p,i)=>{if(p.getBoundingClientRect().top<y)k=i});pon(k)};
+addEventListener("scroll",mira,{passive:true});mira();
+
+const F={phr:"linear-gradient(90deg,#ff7a00,#ff2d78)",bep:"#0d0c0a",dicool:"#0a1730",droblez:"#0a0a0a"};
+const N=[
+["Bahía 79","hotel","El chat del equipo de recepción, la lista de huéspedes cada dos horas y el reporte de anuncios del 15 y el 30.","Recepción tiene respuesta a las 3 a. m. y el reporte sale aunque estés de viaje. Se puede sumar la revisión diaria de anuncios.","No hace falta."],
+["RETO Coffee","cold","El correo de huéspedes de las 8 p. m. y el aviso que mantiene despierto el inventario. El sistema de clientes ya vive en la nube.","Lee las facturas que llegan al correo, prepara el resumen del día y arma las historias de la semana de noche.","Solo si grabas y editas video de comida casi a diario."],
+["Droblez","droblez","Reels editados en tu MacBook. Una pieza de 15 segundos en 4K tomó 54 segundos; los lotes de 21 te ocupan el equipo.","Los lotes se exportan de madrugada y amanecen en tu carpeta.","Sí ayuda: dos motores de video y muchos más gráficos para color y efectos."],
+["BE CLIPPING y Roblez","riddim","La fábrica de clips, que se prende a mano en tu Mac.","Queda prendida: dejas una canción y al otro día están los clips.","Cuando sean cientos de clips por semana para varios artistas."],
+["BeGrow y BEprompt","bep","JARVIS, las páginas de clientes y el agente de la masterclass.","JARVIS disponible siempre y un agente por cliente. Eso se puede cobrar como mensualidad.","Cuando BeGrow venda producción de video a varios clientes a la vez."],
+["Marquis","marquis","El agente que le permite a Mateo pedir cambios de la página por texto o audio.","Mateo pide un cambio a cualquier hora sin depender de tu MacBook.","Solo para los recaps en 4K."],
+["PHR","phr","La app, los carruseles y los videos con avatar.","Arma carruseles y videos por lotes. La app sigue en internet, no en la Mac.","No hace falta por ahora."],
+["Dicool","dicool","La página y el cotizador, que funcionan en la nube.","Respaldos automáticos y recordatorios de mantenimiento, si los contratan.","No hace falta."]];
+$("neg").innerHTML=N.map((n,i)=>`<article><img data-h="n${i}" ${F[n[1]]?`class="ct" style="background:${F[n[1]]}"`:""} src="img/${n[1]}.jpg" alt="Imagen de ${n[0]}" loading="lazy"><div class="tx"><h3>${n[0]}</h3><dl><dt>Hoy</dt><dd>${n[2]}</dd><dt>Con la Mac mini</dt><dd>${n[3]}</dd><dt>¿Necesita la Studio?</dt><dd>${n[4]}</dd></dl><button class="ver-a" data-h="n${i}">Verlo animado</button></div></article>`).join("");
+
+const L=[["Todo el día",0,"Responden el chat de Bahía 79 y los agentes de Marquis, Talisa y la masterclass."],["2:00 a. m.",1,"Se exportan los reels y clips que dejaste en la carpeta."],["7:05 a. m.",0,"Se actualiza quién está hospedado, y luego cada dos horas."],["8:00 a. m.",1,"Te llega un resumen: ventas, huéspedes y tres pendientes."],["9:03 a. m.",0,"Los días 15 y 30 sale el reporte de anuncios de Bahía 79."],["10:15 a. m.",0,"Se mantiene despierta la base del inventario de RETO."],["3:00 p. m.",1,"Se leen las facturas nuevas del correo de RETO y quedan en una tabla para tu visto bueno."],["8:00 p. m.",0,"Sale el correo de huéspedes para RETO."],["10:00 p. m.",0,"Arranca tu agente de la noche."],["11:30 p. m.",1,"Se guarda una copia de todos tus proyectos en el disco externo."]];
+$("dia").innerHTML=L.map(l=>`<div class="${l[1]?"nu":""}"><b>${l[0]}</b><p>${l[2]}</p></div>`).join("");
+window.DATOS={P,N,L};
+}
+</script>
+<script src="iconos.js"></script>
+<script src="anim.js"></script>
+</body></html>

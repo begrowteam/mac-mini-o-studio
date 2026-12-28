@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Mac mini o Mac Studio · Comparador para mis negocios</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Escoge dos precios y compáralos: qué hace cada Mac en Bahía 79, RETO Coffee, Droblez y los demás negocios, y por qué la cara cuesta más.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mac mini o Mac Studio: compara precios en mis negocios">
+<meta property="og:description" content="Escoge dos precios y mira qué gana cada negocio. Bahía 79, RETO Coffee, Droblez, BE CLIPPING y más.">
+<meta property="og:image" content="https://begrowteam.github.io/mac-mini-o-studio/og-v1.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://begrowteam.github.io/mac-mini-o-studio/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--mut:#6e6e73;--gris:#f5f5f7;--azul:#0a84ff;--raya:#d2d2d7;--ve:#28b44c;--na:#f28a00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+.w{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(40px,7vw,86px) 0 18px;text-align:center}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.05;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:clamp(17px,2vw,21px);margin:14px auto 0;max-width:46ch;line-height:1.4}
+small,.nota{font-size:14px;color:var(--mut);line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+/* pestañas */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(16px);-webkit-backdrop-filter:saturate(1.8) blur(16px);border-bottom:1px solid var(--raya)}
+.tabs .w{display:flex;justify-content:center;gap:8px;padding-top:10px;padding-bottom:10px}
+.tab{border:0;background:transparent;border-radius:99px;padding:10px 20px;font-size:16px;font-weight:600;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.panel{display:none;padding:28px 0 80px}.panel.on{display:block;animation:entra .5s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* selector de precios */
+.lado{background:var(--gris);border-radius:28px;padding:clamp(16px,2.6vw,26px)}
+.selA,.selB{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.chip{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--raya);background:#fff;border-radius:16px;padding:9px 13px;text-align:left;line-height:1.25;min-width:132px;transition:transform .2s,box-shadow .2s}
+.chip b{display:block;font-size:16px;letter-spacing:-.01em}.chip span{font-size:12.5px;color:var(--mut)}
+.chip:hover{transform:translateY(-2px)}
+.selA .chip[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.selB .chip[aria-pressed=true]{background:var(--na);border-color:var(--na);color:#fff}
+.chip[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+.etq{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.etq i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* tarjetas de equipo */
+.eq{background:#fff;border-radius:22px;padding:18px;margin-top:6px;display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:14px;align-items:center}
+.eq .foto{height:110px;display:flex;align-items:flex-end;justify-content:center}
+.eq .foto img{transition:width .5s cubic-bezier(.2,.8,.2,1);width:70%}
+.eq .pr{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1}
+.eq .nm{font-weight:600;margin:6px 0 2px}.eq .es{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;margin-top:8px;background:#e3e3e8}
+.tag.t{background:#d8f3e0;color:#0a5c28}
+/* barras de partes */
+.partes{margin-top:22px;display:grid;gap:14px}
+.pa{background:#fff;border-radius:20px;padding:16px 18px}
+.pa .ti{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pa .ti b{font-size:17px}.pa .ti small{max-width:60ch}
+.dupla{display:grid;gap:7px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:14px}
+.br u{height:12px;border-radius:9px;background:#ececf0;overflow:hidden;text-decoration:none}
+.br u i{display:block;height:100%;border-radius:9px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.br.a u i{background:var(--azul)}.br.b u i{background:var(--na)}
+.br span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+/* por qué cuesta más */
+.pq{margin-top:22px;background:#000;color:#f5f5f7;border-radius:28px;padding:clamp(20px,3.4vw,36px)}
+.pq h2{color:#fff}.pq .nota{color:#a1a1a6}
+.dif{font-size:clamp(34px,5vw,58px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:6px 0 14px}
+.pq ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.pq li{background:#1c1c1e;border-radius:16px;padding:12px 16px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;opacity:0;transform:translateY(10px);animation:sube .5s forwards}
+.pq li .ic{font-size:22px;line-height:1.2}
+@keyframes sube{to{opacity:1;transform:none}}
+.veredicto{margin-top:16px;padding:14px 16px;border-radius:16px;background:#0a84ff22;border:1px solid #0a84ff66;font-weight:600}
+/* carrera de video */
+.carrera{margin-top:22px;background:var(--gris);border-radius:28px;padding:clamp(18px,3vw,30px)}
+.pista{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 88px;gap:12px;align-items:center;margin-top:12px}
+.pista .rail{height:44px;border-radius:12px;background:#fff;position:relative;overflow:hidden}
+.pista .rail i{position:absolute;inset:0 auto 0 0;width:0;border-radius:12px}
+.pista.a .rail i{background:linear-gradient(90deg,#0a84ff55,#0a84ff)}.pista.b .rail i{background:linear-gradient(90deg,#f28a0055,#f28a00)}
+.pista .rail em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px}
+.pista b{font-size:15px}.pista span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.otra{margin-top:14px;border:1px solid var(--raya);background:#fff;border-radius:99px;padding:9px 18px;font-weight:600}
+/* negocios en comparación */
+.negs{margin-top:22px;display:grid;gap:14px}
+.ng{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);background:#fff;border:1px solid #ececf0;border-radius:24px;overflow:hidden}
+.ng>img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.ng .tx{padding:16px 18px}
+.ng .res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.ng .res div{border-radius:14px;padding:10px 12px;background:var(--gris)}
+.ng .res div.ga{box-shadow:inset 0 0 0 2px var(--ve);background:#effaf2}
+.ng .res b{display:block;font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ng .res small{display:block}
+.ng .igual{margin-top:10px;font-size:14px;font-weight:600;color:#0a5c28}
+.ng .gana{margin-top:10px;font-size:14px;font-weight:600;color:#a35a00}
+/* hotel 60 habitaciones */
+.hotel{margin-top:22px;background:#fff;border:1px solid #ececf0;border-radius:28px;padding:clamp(18px,3vw,30px)}
+.hab{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin-top:14px}
+.hab i{aspect-ratio:1;border-radius:6px;background:#ececf0;transition:background .3s,transform .3s}
+.hab i.on{background:var(--ve);transform:scale(.86)}
+.hab i.zz{background:#c9271c33}
+.modo{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.modo button{border:1px solid var(--raya);background:#fff;border-radius:99px;padding:8px 16px;font-size:15px}
+.modo button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#hdice{margin-top:12px;font-weight:600;min-height:3em}
+/* pestaña 2 */
+.negsel{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.nb{flex:0 0 auto;scroll-snap-align:start;width:150px;border:2px solid transparent;border-radius:20px;background:var(--gris);padding:0;overflow:hidden;text-align:left;transition:transform .2s}
+.nb img{width:100%;height:84px;object-fit:cover}
+.nb span{display:block;padding:8px 10px 10px;font-weight:600;font-size:14.5px;line-height:1.2}
+.nb[aria-pressed=true]{border-color:var(--ink);transform:translateY(-3px)}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px;margin-top:16px;align-items:start}
+.ficha .ph{border-radius:24px;overflow:hidden;position:relative}
+.ficha .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ficha .ph .sello{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.66);color:#fff;border-radius:14px;padding:10px 14px;backdrop-filter:blur(6px)}
+.ficha .ph .sello b{display:block;font-size:22px}
+.esc{display:grid;gap:8px;margin-top:12px}
+.fila{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:8px 10px;border-radius:14px;transition:background .3s}
+.fila .q b{display:block;font-size:15px}.fila .q small{display:block;font-size:12.5px}
+.fila u{height:14px;border-radius:9px;background:#ececf0;overflow:hidden;text-decoration:none}
+.fila u i{display:block;height:100%;width:0;border-radius:9px;background:#6e6e73;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fila span{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.fila.punto{background:#effaf2}.fila.punto u i{background:var(--ve)}
+.fila.sobra u i{background:#b8b8bf}
+.fila .pin{font-size:11px;font-weight:700;color:#0a5c28;text-transform:uppercase;letter-spacing:.04em}
+.lec{margin-top:16px;background:var(--gris);border-radius:20px;padding:16px 18px}
+.lec p{margin:0 0 8px}.lec p:last-child{margin:0}
+footer{border-top:1px solid var(--raya);padding:26px 0 50px}
+footer p{margin:0 0 8px;max-width:80ch}
+@media (max-width:820px){
+ .dos{grid-template-columns:minmax(0,1fr)}
+ .ficha{grid-template-columns:minmax(0,1fr)}
+ .ng{grid-template-columns:minmax(0,1fr)}.ng>img{height:150px}
+ .hab{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .pista{grid-template-columns:minmax(0,1fr) 74px}.pista .rail{grid-column:1/-1;grid-row:2}
+ .fila{grid-template-columns:minmax(0,1fr) 84px}.fila u{grid-column:1/-1;grid-row:2}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header class="w">
+<h1>¿Qué Mac compro para mis negocios?</h1>
+<p class="sub">Escoge dos precios y compáralos. Te muestro qué gana cada negocio y por qué la cara cuesta más.</p>
+</header>
+
+<nav class="tabs" aria-label="Secciones"><div class="w" role="tablist">
+<button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">⚖️ Comparar</button>
+<button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">🏨 Mis negocios</button>
+</div></nav>
+
+<main>
+<!-- ============ PESTAÑA 1 ============ -->
+<section class="panel on w" id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="dos">
+ <div class="lado"><p class="etq"><i style="background:var(--azul)"></i>Opción A</p><div class="selA" id="selA"></div><div class="eq" id="eqA"></div></div>
+ <div class="lado"><p class="etq"><i style="background:var(--na)"></i>Opción B</p><div class="selB" id="selB"></div><div class="eq" id="eqB"></div></div>
+</div>
+
+<div class="pq" id="pq" aria-live="polite"></div>
+
+<div class="partes" id="partes"></div>
+
+<div class="carrera">
+ <h2>🎬 Carrera de video</h2>
+ <p class="nota" id="cdice">Exportan al tiempo el mismo lote de reels de Droblez. Mira cuál termina primero.</p>
+ <div id="pistas"></div>
+ <button class="otra" id="otra">▶︎ Correr otra vez</button>
+</div>
+
+<div class="hotel">
+ <h2>🏨 Bahía 79: tus 60 habitaciones</h2>
+ <p class="nota">Cada cuadro es una habitación que escribe a recepción. Toca un modo.</p>
+ <div class="modo">
+  <button aria-pressed="true" data-m="0">MacBook abierta</button>
+  <button aria-pressed="false" data-m="1">MacBook cerrada (3 a. m.)</button>
+  <button aria-pressed="false" data-m="2">Con la opción A</button>
+  <button aria-pressed="false" data-m="3">Con la opción B</button>
+ </div>
+ <div class="hab" id="hab" aria-hidden="true"></div>
+ <p id="hdice" aria-live="polite"></p>
+</div>
+
+<h2 style="margin-top:44px">Tus negocios, A contra B</h2>
+<p class="nota">El recuadro verde marca dónde gana. Si dice «igual», pagar más no le cambia nada a ese negocio.</p>
+<div class="negs" id="negs"></div>
+</section>
+
+<!-- ============ PESTAÑA 2 ============ -->
+<section class="panel w" id="p2" role="tabpanel" aria-labelledby="t2">
+<h2>Escoge un negocio</h2>
+<p class="nota">Verás los nueve precios en fila y desde cuál ya no ganas nada.</p>
+<div class="negsel" id="negsel"></div>
+<div class="ficha" id="ficha"></div>
+</section>
+</main>
+
+<footer class="w">
+<p class="nota"><b>Precios:</b> consultados el 25 de diciembre de 2026. Los de tienda son de iShop y Mac Center. Los «calculados» salen del precio de Apple en dólares con la misma relación que usa iShop; el real puede ser más alto. Confírmalos antes de pagar.</p>
+<p class="nota"><b>Cifras de cada negocio:</b> son estimados hechos con lo que ya corre hoy en tu MacBook (un reel de 15 s en 4K tomó 54 s). Sirven para comparar entre equipos, no son una medición exacta.</p>
+<p><a href="guia/" style="color:#0a84ff;font-weight:600">Ver la guía completa con la cocina de RETO y el día animado →</a></p>
+<p class="nota"><b>Lo que ninguna hace:</b> Claude piensa en internet, así que ninguna Mac lo vuelve más rápido ni amplía tu límite semanal.</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// m memoria GB, c cocineros (núcleos), g gráficos, v motores de video, t 1=precio de tienda, s 1=Studio, n número para restar
+const P=[
+{p:"$4.159.000",n:4159000,t:1,s:0,nm:"Mac mini M6",e:"16 GB · 256 GB",m:16,c:12,g:12,v:1,d:512},
+{p:"≈ $6.010.000",n:6010000,t:0,s:0,nm:"Mac mini M6",e:"24 GB · 512 GB",m:24,c:12,g:12,v:1,d:512,rec:1},
+{p:"≈ $8.320.000",n:8320000,t:0,s:0,nm:"Mac mini M6",e:"32 GB · 1 TB",m:32,c:12,g:12,v:1,d:1024},
+{p:"$8.499.000",n:8499000,t:1,s:0,nm:"Mac mini M5 Pro",e:"24 GB · 512 GB",m:24,c:15,g:16,v:1,d:512},
+{p:"$11.499.000",n:11499000,t:1,s:1,nm:"Mac Studio M5 Max",e:"36 GB · 512 GB",m:36,c:18,g:32,v:2,d:512},
+{p:"≈ $14.000.000",n:14000000,t:0,s:0,nm:"Mac mini M5 Pro",e:"48 GB · 1 TB",m:48,c:18,g:20,v:1,d:1024},
+{p:"≈ $17.480.000",n:17480000,t:0,s:1,nm:"Mac Studio M5 Max",e:"64 GB · 1 TB",m:64,c:18,g:40,v:2,d:1024},
+{p:"≈ $24.840.000",n:24840000,t:0,s:1,nm:"Mac Studio M5 Max",e:"128 GB · 1 TB",m:128,c:18,g:40,v:2,d:1024},
+{p:"≈ $25.300.000",n:25300000,t:0,s:1,nm:"Mac Studio M5 Ultra",e:"96 GB · 1 TB",m:96,c:30,g:64,v:4,d:1024}];
+P[0].d=256;
+const MB={m:24,c:10,g:10,v:1}; // tu MacBook de hoy
+// ---- cálculos estimados ----
+const vel=q=>0.6*(q.g/10)+0.4*q.v;                    // rapidez de video frente a tu MacBook
+const seg15=q=>54/vel(q);                              // segundos para exportar un reel de 15 s en 4K
+const agentes=q=>Math.max(3,Math.round((q.m-6)/1.6));  // asistentes con navegador abiertos a la vez
+const fmtT=s=>s<90?Math.round(s)+" s":s<5400?Math.round(s/60)+" min":(s/3600).toFixed(1).replace(".",",")+" h";
+const pesos=n=>"$"+Math.round(n).toLocaleString("es-CO");
+const NG=[
+ {k:"hotel",nm:"Bahía 79",d:"Hotel de 60 habitaciones",
+  met:q=>60,u:"hab. atendidas 24/7",fmt:v=>v+" de 60",igual:1,
+  hoy:"El chat de recepción, la lista de huéspedes cada dos horas y el reporte de anuncios dependen de que tu MacBook esté abierta.",
+  lec:["Desde la más barata, las 60 habitaciones tienen respuesta a las 3 a. m. La que piensa las respuestas es Claude, en internet, así que una Mac más cara no responde más rápido.","Lo que sí sube con más memoria es cuántos asistentes extra puedes tener prendidos al tiempo: housekeeping, facturas, revisión de anuncios."],
+  extra:q=>agentes(q)+" asistentes a la vez"},
+ {k:"cold",nm:"RETO Coffee",d:"Cafetería",
+  met:q=>agentes(q),u:"tareas prendidas a la vez",fmt:v=>v+" tareas",basta:5,
+  hoy:"El correo de huéspedes de las 8 p. m. y el aviso que mantiene despierto el inventario.",
+  lec:["Leer facturas del correo, el resumen del día y el inventario son tareas livianas. Con la de $4.159.000 ya corren todas.","Solo si grabas y editas video de comida casi a diario empieza a notarse la diferencia, y eso es de la pestaña de video."],
+  extra:q=>"Historia de 15 s en "+fmtT(seg15(q))},
+ {k:"droblez",nm:"Droblez",d:"Tus reels",
+  met:q=>21*seg15(q),u:"exportar 21 reels de 15 s en 4K",fmt:v=>fmtT(v),menos:1,
+  hoy:"Un reel de 15 s en 4K tomó 54 s en tu MacBook. Un lote de 21 te ocupa el equipo unos 19 minutos.",
+  lec:["Aquí sí se ve por qué la Studio cuesta más: tiene dos o cuatro motores de video y hasta seis veces los gráficos.","Con la mini, el lote sale igual de noche mientras duermes. La Studio solo se paga si esperas exportaciones más de una hora al día."],
+  extra:q=>"Un reel: "+fmtT(seg15(q))},
+ {k:"riddim",nm:"BE CLIPPING y Roblez",d:"Fábrica de clips",
+  met:q=>Math.floor(6*3600/(seg15(q)*2+20)),u:"clips de 30 s en una noche de 6 h",fmt:v=>v+" clips",basta:150,
+  hoy:"La fábrica de clips se prende a mano en tu Mac.",
+  lec:["Toda Mac que quede prendida ya te da cientos de clips por noche: más de lo que publicas.","La Studio tiene sentido cuando sean cientos de clips por semana para varios artistas."],
+  extra:q=>"Un clip: "+fmtT(seg15(q)*2+20)},
+ {k:"bep",nm:"BeGrow y BEprompt",d:"JARVIS y clientes",
+  met:q=>Math.max(0,agentes(q)-4),u:"agentes para clientes (fuera de los tuyos)",fmt:v=>v+" clientes",basta:6,
+  hoy:"JARVIS, las páginas de clientes y el agente de la masterclass.",
+  lec:["Cada cliente con su propio agente ocupa memoria. Por eso aquí sí gana la que tiene más GB, aunque sea mini.","Ese agente por cliente se puede cobrar como mensualidad: es la forma de que la Mac se pague sola."],
+  extra:q=>q.m+" GB de memoria"},
+ {k:"marquis",nm:"Marquis",d:"Agencia de lujo",
+  met:q=>4*seg15(q),u:"exportar un recap de 1 min en 4K",fmt:v=>fmtT(v),menos:1,
+  hoy:"El agente que le deja a Mateo pedir cambios por texto o audio y los recaps en 4K.",
+  lec:["El agente de Mateo corre igual en todas.","El recap de 1 minuto es donde la Studio se nota, pero es un video de vez en cuando, no todos los días."],
+  extra:q=>"Agente de Mateo: siempre prendido"},
+ {k:"phr",nm:"PHR",d:"App y carruseles",
+  met:q=>Math.round(3600/(seg15(q)*2.5)),u:"videos con avatar por hora",fmt:v=>v+" videos",basta:25,
+  hoy:"La app, los carruseles y los videos con avatar.",
+  lec:["La app vive en internet, no en la Mac.","Los carruseles y videos se arman por lotes de noche; cualquier opción alcanza."],
+  extra:q=>"Carruseles: sin diferencia"},
+ {k:"dicool",nm:"Dicool",d:"Cliente HVAC",
+  met:q=>1,u:"respaldos y recordatorios",fmt:v=>"Funciona",igual:1,
+  hoy:"La página y el cotizador funcionan en la nube.",
+  lec:["Respaldos automáticos y recordatorios de mantenimiento, si los contratan. Cualquier Mac los hace."],
+  extra:q=>"Sin diferencia"}];
+
+let A=1,B=4,NB=0;
+const tienda=q=>q.t?'<span class="tag t">Precio de tienda</span>':'<span class="tag">Precio calculado</span>';
+const tarj=(q,el)=>{$(el).innerHTML=`<div class="foto"><img src="img/${q.s?"studio":"mini"}.jpg" alt="${q.nm}" style="width:${q.s?92:64}%"></div><div><div class="pr">${q.p}</div><div class="nm">${q.nm}${q.rec?" ⭐":""}</div><div class="es">${q.e}</div>${tienda(q)}${q.rec?' <span class="tag t">Mi recomendada</span>':""}</div>`};
+const chips=(el,sel,fn)=>{$(el).innerHTML=P.map((q,i)=>`<button class="chip" aria-pressed="${i==sel}" data-i="${i}"><b>${q.p}</b><span>${q.nm.replace("Mac ","")} · ${q.m} GB</span></button>`).join("");
+ $(el).querySelectorAll(".chip").forEach(b=>b.onclick=()=>fn(+b.dataset.i))};
+const anchos=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll("[data-w]").forEach(i=>i.style.width=i.dataset.w)));
+
+function pinta(){
+ const a=P[A],b=P[B];
+ chips("selA",A,i=>{A=i;pinta()});chips("selB",B,i=>{B=i;pinta()});
+ tarj(a,"eqA");tarj(b,"eqB");
+ // ¿por qué cuesta más?
+ const [ca,ba]=a.n>=b.n?[a,b]:[b,a], cara=ca===a?"A":"B", bar=cara=="A"?"B":"A";
+ const dif=ca.n-ba.n;
+ let it=[];
+ if(ca.c>ba.c)it.push(["👩‍🍳",`<b>${ca.c-ba.c} cocineros más</b> (${ba.c} → ${ca.c} núcleos). Más tareas pesadas a la vez.`]);
+ if(ca.m>ba.m)it.push(["🧠",`<b>${ca.m-ba.m} GB más de memoria</b> (${ba.m} → ${ca.m}). Más asistentes y programas abiertos sin trabarse.`]);
+ if(ca.g>ba.g)it.push(["🎨",`<b>${(ca.g/ba.g).toFixed(1).replace(".",",")} veces los gráficos</b>. Color, efectos y Blender más rápidos.`]);
+ if(ca.v>ba.v)it.push(["🎬",`<b>${ca.v} motores de video</b> en vez de ${ba.v}. Exporta varios reels al mismo tiempo.`]);
+ if(ca.d>ba.d)it.push(["📦",`<b>Más disco</b> (${ba.d>=1024?"1 TB":ba.d+" GB"} → ${ca.d>=1024?"1 TB":ca.d+" GB"}). Esto se consigue más barato con un disco externo.`]);
+ if(ca.m<ba.m)it.push(["⚠️",`Ojo: tiene <b>menos memoria</b> que la ${bar} (${ca.m} contra ${ba.m} GB).`]);
+ if(ca.g<ba.g)it.push(["⚠️",`Ojo: tiene <b>menos gráficos</b> que la ${bar}.`]);
+ const ganaVideo=seg15(ca)<seg15(ba)*0.9, ganaAg=agentes(ca)>agentes(ba);
+ let ver;
+ if(A==B)ver="Escogiste el mismo equipo en A y en B. Cambia uno para comparar.";
+ else if(!ganaVideo&&!ganaAg)ver=`La ${cara} cuesta ${pesos(dif)} más y en tus negocios no te da casi nada. Quédate con la ${bar}.`;
+ else if(ganaVideo&&!ganaAg)ver=`La diferencia de ${pesos(dif)} se va casi toda en video. Vale la pena solo si editas y exportas todos los días.`;
+ else if(!ganaVideo&&ganaAg)ver=`La diferencia de ${pesos(dif)} compra memoria: más asistentes y más clientes de BeGrow prendidos al tiempo. El video sale casi igual.`;
+ else ver=`La ${cara} gana en video y en asistentes. La pregunta es si hoy usas las dos cosas tanto como para pagar ${pesos(dif)} más.`;
+ $("pq").innerHTML=A==B?`<h2>Compara dos distintos</h2><p class="veredicto">${ver}</p>`:
+ `<p class="nota">¿Por qué la ${cara} cuesta más?</p><div class="dif">+${pesos(dif)}</div><h2>Esto es lo que pagas de más</h2><ul>${it.map((x,k)=>`<li style="animation-delay:${k*.12}s"><span class="ic">${x[0]}</span><span>${x[1]}</span></li>`).join("")||'<li><span class="ic">🤷</span><span>Por dentro son casi iguales.</span></li>'}</ul><p class="veredicto">${ver}</p>`;
+ // partes
+ const PA=[["🧠 Memoria (el mesón)","Cuántos asistentes, navegadores y programas caben abiertos. No se amplía después de comprar.",q=>q.m,128,q=>q.m+" GB"],
+  ["👩‍🍳 Cocineros (núcleos)","Tareas pesadas al mismo tiempo. Tu MacBook tiene 10.",q=>q.c,30,q=>q.c],
+  ["🎨 Gráficos","Color, efectos, Blender. Tu MacBook tiene 10.",q=>q.g,64,q=>q.g],
+  ["🎬 Motores de video (el horno)","Solo sirven para exportar video.",q=>q.v,4,q=>q.v],
+  ["🤖 Asistentes a la vez (estimado)","Bahía 79, Marquis, RETO, JARVIS y agentes de clientes.",agentes,80,q=>agentes(q)]];
+ $("partes").innerHTML=PA.map(p=>`<div class="pa"><div class="ti"><b>${p[0]}</b><small class="nota">${p[1]}</small></div><div class="dupla"><div class="br a"><u><i data-w="${Math.max(3,p[2](a)/p[3]*100)}%"></i></u><span>${p[4](a)}</span></div><div class="br b"><u><i data-w="${Math.max(3,p[2](b)/p[3]*100)}%"></i></u><span>${p[4](b)}</span></div></div></div>`).join("");
+ // negocios A vs B
+ $("negs").innerHTML=NG.map(n=>{const va=n.met(a),vb=n.met(b);const same=n.igual||Math.abs(va-vb)/Math.max(va,vb,1)<0.08||(n.basta&&va>=n.basta&&vb>=n.basta);
+  const winA=!same&&(n.menos?va<vb:va>vb),winB=!same&&!winA;
+  return `<article class="ng"><img src="img/${n.k}.jpg" alt="${n.nm}" loading="lazy"><div class="tx"><h3>${n.nm}</h3><small class="nota">${n.u}</small><div class="res"><div class="${winA?"ga":""}"><small>A · ${a.p}</small><b>${n.fmt(va)}</b><small>${n.extra(a)}</small></div><div class="${winB?"ga":""}"><small>B · ${b.p}</small><b>${n.fmt(vb)}</b><small>${n.extra(b)}</small></div></div>${same?`<p class="igual">✓ ${n.igual?"Igual. Aquí pagar más no te da nada.":"Las dos alcanzan de sobra para lo que necesita "+n.nm+"."}</p>`:`<p class="gana">Gana la ${winA?"A":"B"}${n.menos?": termina "+(Math.max(va,vb)/Math.min(va,vb)).toFixed(1).replace(".",",")+" veces más rápido":""}.</p>`}</div></article>`}).join("");
+ anchos();carrera();hotel(cur);
+}
+// ---- carrera ----
+let tc=[];
+function carrera(){
+ tc.forEach(clearTimeout);tc=[];
+ const L=[["Tu MacBook",MB,"g"],["A · "+P[A].p,P[A],"a"],["B · "+P[B].p,P[B],"b"]];
+ const T=L.map(l=>21*seg15(l[1])),max=Math.max(...T),dur=6000;
+ $("pistas").innerHTML=L.map((l,k)=>`<div class="pista ${l[2]}"><b>${l[0]}</b><div class="rail"><i id="r${k}"${l[2]=="g"?' style="background:linear-gradient(90deg,#6e6e7355,#6e6e73)"':""}></i><em id="e${k}"></em></div><span id="s${k}">…</span></div>`).join("");
+ L.forEach((l,k)=>{const r=$("r"+k),ms=quieto?0:dur*T[k]/max;r.style.transition="none";r.style.width="0";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition=`width ${ms}ms linear`;r.style.width="100%"}));
+  tc.push(setTimeout(()=>{$("s"+k).textContent=fmtT(T[k]);$("e"+k).textContent=T[k]==Math.min(...T)?"🏆":"✓"},ms+40))});
+ const f=Math.max(T[1],T[2])/Math.min(T[1],T[2]);
+ $("cdice").textContent=`Lote de 21 reels de 15 s en 4K. ${f<1.1?"A y B tardan casi lo mismo.":"La "+(T[1]<T[2]?"A":"B")+" termina "+f.toFixed(1).replace(".",",")+" veces más rápido."} Tu MacBook tarda ${fmtT(T[0])}.`;
+}
+$("otra").onclick=carrera;
+// ---- hotel ----
+let cur=0,hi=null;
+$("hab").innerHTML=Array.from({length:60},()=>"<i></i>").join("");
+document.querySelectorAll(".modo button").forEach(b=>b.onclick=()=>hotel(+b.dataset.m));
+function hotel(m){
+ cur=m;document.querySelectorAll(".modo button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m==m));
+ clearInterval(hi);const cs=[...$("hab").children];cs.forEach(c=>c.className="");
+ const q=m==2?P[A]:m==3?P[B]:null;
+ const txt=["Todo responde, pero no puedes cerrar la MacBook ni salir sin internet.","Nadie responde. Los mensajes de las habitaciones se quedan esperando hasta que abras la MacBook.",
+  q?`Con la ${m==2?"A":"B"} (${q.p}) las 60 habitaciones tienen respuesta toda la noche. Y quedan ${Math.max(0,agentes(q)-4)} asistentes libres para otros negocios.`:""];
+ $("hdice").textContent=txt[Math.min(m,2)];
+ if(m==1){cs.forEach((c,i)=>setTimeout(()=>c.className="zz",quieto?0:i*25));return}
+ let k=0;const paso=()=>{for(let j=0;j<3;j++){const c=cs[Math.floor(Math.random()*60)];c.className="on";setTimeout(()=>c.className="",900)}};
+ if(!quieto)hi=setInterval(paso,180);else cs.forEach(c=>c.className="on");
+}
+// ---- pestañas ----
+const tabs=[$("t1"),$("t2")];
+tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach((x,j)=>x.setAttribute("aria-selected",i==j));
+ $("p1").classList.toggle("on",i==0);$("p2").classList.toggle("on",i==1);
+ if(i==1)ficha();else{anchos();carrera()}scrollTo({top:Math.min(scrollY,$("t1").closest(".tabs").offsetTop),behavior:"smooth"})});
+// ---- pestaña 2 ----
+$("negsel").innerHTML=NG.map((n,i)=>`<button class="nb" aria-pressed="${i==0}" data-i="${i}"><img src="img/${n.k}.jpg" alt=""><span>${n.nm}</span></button>`).join("");
+$("negsel").querySelectorAll(".nb").forEach(b=>b.onclick=()=>{NB=+b.dataset.i;$("negsel").querySelectorAll(".nb").forEach(x=>x.setAttribute("aria-pressed",x==b));ficha()});
+function ficha(){
+ const n=NG[NB],v=P.map(n.met),best=n.menos?Math.min(...v):Math.max(...v),worst=n.menos?Math.max(...v):Math.min(...v);
+ // punto justo: el más barato que ya da al menos 90 % de lo mejor
+ const ok=i=>n.igual?true:n.menos?best/v[i]>=0.5:v[i]>=n.basta;
+ let punto=P.map((q,i)=>i).filter(ok).sort((x,y)=>P[x].n-P[y].n)[0];
+ const ord=P.map((q,i)=>i);
+ $("ficha").innerHTML=`<div class="ph"><img src="img/${n.k}.jpg" alt="${n.nm}"><div class="sello"><small>${n.menos?"Si el video te frena a diario":"Te basta con"}</small><b>${P[punto].p}</b><small>${P[punto].nm} · ${P[punto].m} GB</small></div></div>
+ <div><h2>${n.nm}</h2><p class="nota">${n.d}. Hoy: ${n.hoy}</p><p style="font-weight:600;margin:12px 0 0">${n.u[0].toUpperCase()+n.u.slice(1)}</p>
+ <div class="esc">${ord.map(i=>{const q=P[i],w=n.igual?100:(n.menos?best/v[i]:v[i]/best)*100;const cls=i==punto?"punto":P[i].n>P[punto].n?"sobra":"";
+  return `<div class="fila ${cls}"><div class="q"><b>${q.p}</b><small>${q.nm} · ${q.m} GB</small>${i==punto?'<span class="pin">✓ Te basta aquí</span>':""}</div><u><i data-w="${Math.max(4,w)}%"></i></u><span>${n.fmt(v[i])}</span></div>`}).join("")}</div>
+ <div class="lec">${n.lec.map(p=>`<p>${p}</p>`).join("")}${!n.igual?`<p><b>Las barras grises</b> son los equipos más caros que ${P[punto].p}. De ahí a ${P[8].p} son ${pesos(P[8].n-P[punto].n)} extra que ${n.nm} casi no nota.</p>`:""}${n.igual?`<p><b>Para ${n.nm}, cualquier precio da lo mismo.</b> Comprar la cara por este negocio sería pagar ${pesos(P[8].n-P[0].n)} de más.</p>`:""}</div></div>`;
+ anchos();
+}
+pinta();
+if(location.hash=="#negocios")$("t2").click();
+}
+</script>
+</body></html>
