@@ -135,6 +135,32 @@ footer p{margin:0 0 8px;max-width:80ch}
  .pista{grid-template-columns:minmax(0,1fr) 74px}.pista .rail{grid-column:1/-1;grid-row:2}
  .fila{grid-template-columns:minmax(0,1fr) 84px}.fila u{grid-column:1/-1;grid-row:2}
 }
+/* pestaña 3: todo junto */
+.tj-op{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tj-op button{border:1px solid var(--raya);background:#fff;border-radius:99px;padding:8px 16px;font-size:15px}
+.tj-op button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tj-ley{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 6px;font-size:13px;color:var(--mut)}
+.tj-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tj{display:grid;gap:10px;margin-top:12px}
+.tjf{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) minmax(0,210px);gap:14px;align-items:center;background:#fff;border:1px solid #ececf0;border-radius:18px;padding:12px 14px}
+.tjf.rojo{border-color:#f3b3ad;background:#fff7f6}.tjf.amb{border-color:#f6d39a;background:#fffaf1}.tjf.punto{border-color:var(--ve);box-shadow:inset 0 0 0 1px var(--ve);background:#effaf2}
+.tjf .q b{display:block;font-size:15px}.tjf .q small{display:block;font-size:12.5px}
+.tjf .pin{font-size:11px;font-weight:700;color:#0a5c28;text-transform:uppercase;letter-spacing:.04em}
+.pila{position:relative;height:22px;border-radius:8px;background:#ececf0;overflow:hidden;display:flex}
+.pila i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.pila .tope{position:absolute;top:-3px;bottom:-3px;width:2px;background:#1d1d1f;left:calc(100% / 1.5)}
+.tjf .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.tjf .nums b{display:block;font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tjf .nums small{font-size:11px;line-height:1.2;display:block}
+.c-ok{color:#0a5c28}.c-amb{color:#a35a00}.c-rojo{color:#c9271c}
+.tj-res{margin-top:22px;background:#000;color:#f5f5f7;border-radius:28px;padding:clamp(20px,3.4vw,34px)}
+.tj-res h2{color:#fff}.tj-res .nota{color:#a1a1a6}
+.tj-res .big{font-size:clamp(30px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:6px 0 10px}
+.tj-tab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+.tj-tab td,.tj-tab th{padding:8px 6px;border-bottom:1px solid #ececf0;text-align:left}
+.tj-tab td:last-child,.tj-tab th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tj-tab tr.tot td{font-weight:700;border-bottom:0}
+@media (max-width:820px){.tabs .w{gap:4px}.tab{padding:9px 12px;font-size:14.5px;white-space:nowrap}.tjf{grid-template-columns:minmax(0,1fr)}.tjf .pila{order:3}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
@@ -146,6 +172,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <nav class="tabs" aria-label="Secciones"><div class="w" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">⚖️ Comparar</button>
 <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">🏨 Mis negocios</button>
+<button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3">🔗 Todo junto</button>
 </div></nav>
 
 <main>
@@ -191,6 +218,22 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p class="nota">Verás los nueve precios en fila y desde cuál ya no ganas nada.</p>
 <div class="negsel" id="negsel"></div>
 <div class="ficha" id="ficha"></div>
+</section>
+
+<!-- ============ PESTAÑA 3 ============ -->
+<section class="panel w" id="p3" role="tabpanel" aria-labelledby="t3">
+<h2>Todos los negocios prendidos a la vez</h2>
+<p class="nota">Bahía 79, RETO, BeGrow y BEprompt, Marquis, PHR y Dicool trabajando al mismo tiempo, más el video de Droblez y BE CLIPPING. Mira qué porcentaje de cada Mac se ocupa.</p>
+<div class="tj-op" id="tjop">
+ <button aria-pressed="true" data-v="1">Con video exportando al tiempo</button>
+ <button aria-pressed="false" data-v="0">Solo asistentes, sin video</button>
+</div>
+<div class="tj-ley" id="tjley"></div>
+<div class="tj" id="tj"></div>
+<div class="tj-res" id="tjres" aria-live="polite"></div>
+<h3 style="margin-top:28px">¿De dónde salen esos números?</h3>
+<p class="nota">Esta es la carga que sumé. Cada asistente con navegador ocupa unos 1,6 GB de memoria, la misma cuenta que usa la pestaña Comparar.</p>
+<table class="tj-tab" id="tjtab"></table>
 </section>
 </main>
 
@@ -339,11 +382,47 @@ function hotel(m){
  let k=0;const paso=()=>{for(let j=0;j<3;j++){const c=cs[Math.floor(Math.random()*60)];c.className="on";setTimeout(()=>c.className="",900)}};
  if(!quieto)hi=setInterval(paso,180);else cs.forEach(c=>c.className="on");
 }
+// ---- pestaña 3: todo junto ----
+const CG=[ // carga de cada negocio con todo prendido
+ {nm:"Sistema y programas",ag:0,gb:6,col:"#8e8e93",que:"macOS, Chrome, Terminal y Claude Code"},
+ {nm:"Bahía 79",ag:3,col:"#0a84ff",que:"chat de recepción, huéspedes y anuncios, housekeeping y facturas"},
+ {nm:"RETO Coffee",ag:2,col:"#a2451f",que:"facturas del correo e inventario"},
+ {nm:"BeGrow y BEprompt",ag:3,col:"#f28a00",que:"JARVIS y 2 agentes de clientes"},
+ {nm:"Marquis",ag:1,col:"#b08d57",que:"agente de cambios de Mateo"},
+ {nm:"PHR",ag:1,col:"#5e5ce6",que:"carruseles y videos por lotes"},
+ {nm:"Dicool",ag:1,col:"#30b0c7",que:"respaldos y recordatorios"},
+ {nm:"Video (Droblez y BE CLIPPING)",ag:0,gb:6,col:"#ff375f",que:"exportar reels y clips en 4K",vid:1}];
+const GBAG=1.6;let CONV=1;
+const gbDe=c=>c.gb!=null?c.gb:c.ag*GBAG;
+const cargas=()=>CG.filter(c=>CONV||!c.vid);
+const pide=()=>cargas().reduce((t,c)=>t+gbDe(c),0);
+// trabajo de video de una noche: 21 reels Droblez + 150 clips + 1 recap Marquis + 25 videos PHR
+const noche=q=>21*seg15(q)+150*(seg15(q)*2+20)+4*seg15(q)+25*seg15(q)*2.5;
+const pct=n=>Math.round(n)+" %";
+function todo(){
+ const G=pide(),esc=1.5; // la barra llega hasta 150 % de la memoria
+ const fila=q=>{const mem=G/q.m*100,vid=CONV?noche(q)/(8*3600)*100:0,carga=Math.max(mem,vid),rinde=vel(q)/vel(MB)*100;return{mem,vid,carga,rinde}};
+ const R=P.map(fila);
+ const punto=P.map((q,i)=>i).filter(i=>R[i].carga<=85).sort((x,y)=>P[x].n-P[y].n)[0];
+ $("tjley").innerHTML=cargas().map(c=>`<span><i style="background:${c.col}"></i>${c.nm}</span>`).join("")+'<span><i style="background:#1d1d1f;width:2px"></i>100 % de la memoria</span>';
+ $("tj").innerHTML=P.map((q,i)=>{const r=R[i],cl=i===punto?"punto":r.carga>100?"rojo":r.carga>85?"amb":"";const cc=v=>v>100?"c-rojo":v>85?"c-amb":"c-ok";
+  return `<div class="tjf ${cl}"><div class="q"><b>${q.p}</b><small>${q.nm} · ${q.m} GB</small>${i===punto?'<span class="pin">✓ Aguanta todo junto</span>':""}</div>
+  <div class="pila" title="Memoria pedida frente a la que tiene">${cargas().map(c=>`<i style="background:${c.col}" data-w="${Math.min(100,gbDe(c)/q.m*100/esc)}%"></i>`).join("")}<span class="tope"></span></div>
+  <div class="nums"><div><b class="${cc(r.mem)}">${pct(r.mem)}</b><small>memoria</small></div><div><b class="${CONV?cc(r.vid):""}">${CONV?pct(r.vid):"—"}</b><small>noche de video</small></div><div><b>${pct(r.rinde)}</b><small>rinde vs. tu MacBook</small></div></div></div>`}).join("");
+ const q=P[punto],r=R[punto],rec=P.findIndex(x=>x.rec),rr=R[rec];
+ $("tjres").innerHTML=punto==null?`<h2>Ninguna aguanta todo</h2>`:`<p class="nota">Con todo prendido a la vez</p><div class="big">La más barata que aguanta es la de ${q.p}</div>
+ <p>${q.nm} con ${q.m} GB. Usa el ${pct(r.mem)} de su memoria${CONV?` y el ${pct(r.vid)} de una noche de 8 horas exportando video`:""}. Rinde el ${pct(r.rinde)} de lo que rinde tu MacBook de hoy.</p>
+ ${rec!==punto?`<p>La que te recomendé para empezar (${P[rec].p}, ${P[rec].m} GB) llega al ${pct(rr.mem)} de memoria con todo junto. ${rr.mem>100?"Se le acaba la memoria, se pone lenta y algunos asistentes se caen. Sirve si prendes los negocios por turnos, no todos a la vez.":"Aguanta, pero queda justa."}</p>`:""}
+ <p class="nota">Verde: le sobra espacio (hasta 85 %). Ámbar: trabaja, pero justo. Rojo: pasa del 100 %, se pone lenta y usa el disco como memoria.</p>`;
+ $("tjtab").innerHTML='<tr><th>Negocio</th><th>Qué corre</th><th>Memoria</th></tr>'+cargas().map(c=>`<tr><td>${c.nm}</td><td>${c.ag?c.ag+(c.ag>1?" asistentes: ":" asistente: "):""}${c.que}</td><td>${gbDe(c).toFixed(1).replace(".",",")} GB</td></tr>`).join("")+`<tr class="tot"><td>TOTAL</td><td>${cargas().reduce((t,c)=>t+c.ag,0)} asistentes a la vez</td><td>${G.toFixed(1).replace(".",",")} GB</td></tr>`;
+ anchos();
+}
+$("tjop").querySelectorAll("button").forEach(b=>b.onclick=()=>{CONV=+b.dataset.v;$("tjop").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));todo()});
 // ---- pestañas ----
-const tabs=[$("t1"),$("t2")];
+const tabs=[$("t1"),$("t2"),$("t3")];
 tabs.forEach((t,i)=>t.onclick=()=>{tabs.forEach((x,j)=>x.setAttribute("aria-selected",i==j));
- $("p1").classList.toggle("on",i==0);$("p2").classList.toggle("on",i==1);
- if(i==1)ficha();else{anchos();carrera()}scrollTo({top:Math.min(scrollY,$("t1").closest(".tabs").offsetTop),behavior:"smooth"})});
+ $("p1").classList.toggle("on",i==0);$("p2").classList.toggle("on",i==1);$("p3").classList.toggle("on",i==2);
+ if(i==1)ficha();else if(i==2)todo();else{anchos();carrera()}scrollTo({top:Math.min(scrollY,$("t1").closest(".tabs").offsetTop),behavior:"smooth"})});
 // ---- pestaña 2 ----
 $("negsel").innerHTML=NG.map((n,i)=>`<button class="nb" aria-pressed="${i==0}" data-i="${i}"><img src="img/${n.k}.jpg" alt=""><span>${n.nm}</span></button>`).join("");
 $("negsel").querySelectorAll(".nb").forEach(b=>b.onclick=()=>{NB=+b.dataset.i;$("negsel").querySelectorAll(".nb").forEach(x=>x.setAttribute("aria-pressed",x==b));ficha()});
@@ -361,7 +440,7 @@ function ficha(){
  anchos();
 }
 pinta();
-if(location.hash=="#negocios")$("t2").click();
+if(location.hash=="#negocios")$("t2").click();if(location.hash=="#todo")$("t3").click();
 }
 </script>
 </body></html>
